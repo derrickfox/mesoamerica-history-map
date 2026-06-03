@@ -223,22 +223,13 @@ function App() {
           ))}
         </section>
 
-        <section className="religion-layout">
-          <aside className="theme-sidebar" aria-label="Religious themes">
-            <h2>Deity Types</h2>
-            {religionThemes.map((theme) => (
-              <button
-                key={theme.id}
-                type="button"
-                className={selectedTheme === theme.id ? 'active' : ''}
-                onClick={() => setSelectedTheme(theme.id)}
-              >
-                <span>{theme.name}</span>
-                <small>{theme.guidance}</small>
-              </button>
-            ))}
-          </aside>
-
+        {/* AI_CHANGE:
+        Tool: Codex
+        Model: GPT-5
+        Timestamp: 2026-06-02T21:27:04-04:00
+        Purpose: Removes the redundant Religion theme sidebar so the matrix can use the full view width.
+        Reason: Theme labels already exist inside matrix rows, and the sidebar was taking space from the primary diagram. */}
+        <section className="religion-layout full-matrix">
           <section className="pantheon-matrix" aria-label="Shared pantheon network matrix">
             <div className="matrix-grid culture-headings">
               <div></div>
