@@ -4,6 +4,27 @@
 // Timestamp: 2026-06-02T20:08:41-04:00
 // Purpose: Adds structured religion data for the hybrid timeline and deity-theme matrix.
 // Reason: The Religion view needs to show shared religious roles, named deities, and cautious influence relationships without implying one simple family tree.
+const PUDDING_AZTEC_GOD_BASE =
+  'https://pudding.cool/2022/06/aztec-gods/assets/gods/svg/'
+
+function aztecDepiction(id, name) {
+  return {
+    src: `${PUDDING_AZTEC_GOD_BASE}${id}.svg`,
+    alt: `${name} depiction from restored Aztec codex iconography`,
+    source: 'Pudding codex restoration',
+  }
+}
+
+function commonsDepiction(fileName, alt, source) {
+  return {
+    src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(
+      fileName.replaceAll(' ', '_'),
+    )}`,
+    alt,
+    source,
+  }
+}
+
 export const religionCultures = [
   {
     id: 'early',
@@ -79,72 +100,306 @@ export const influenceArrows = [
 // AI_CHANGE:
 // Tool: Codex
 // Model: GPT-5
-// Timestamp: 2026-06-02T21:15:38-04:00
-// Purpose: Adds an explicit Aztec deity checklist for the Religion view.
-// Reason: The user asked to make sure these named Aztec gods are all represented, even when the matrix groups analogs by religious role.
+// Timestamp: 2026-06-03T14:08:16-04:00
+// Purpose: Adds explicit Aztec deity checklist data with audio and source-based depiction images.
+// Reason: Users need each named Aztec god represented with pronunciation playback and historically grounded visual depictions.
 export const aztecGods = [
   {
     name: 'Huitzilopochtli',
+    pronunciation: 'Weet zee loh pocht lee',
+    audioSrc: '/pronunciations/huitzilopochtli.m4a',
+    depiction: aztecDepiction('huitzilopochtli', 'Huitzilopochtli'),
     role: 'Mexica patron god, sun and war',
     theme: 'Sun / War',
   },
-  { name: 'Tlaloc', role: 'Rain and agriculture', theme: 'Rain / Storm' },
+  {
+    name: 'Tlaloc',
+    pronunciation: 'Tlah lok',
+    audioSrc: '/pronunciations/tlaloc.m4a',
+    depiction: aztecDepiction('tlaloc', 'Tlaloc'),
+    role: 'Rain and agriculture',
+    theme: 'Rain / Storm',
+  },
   {
     name: 'Quetzalcoatl',
+    pronunciation: 'Ket sahl koh ahtl',
+    audioSrc: '/pronunciations/quetzalcoatl.m4a',
+    depiction: aztecDepiction('quetzalcoatl', 'Quetzalcoatl'),
     role: 'Feathered Serpent, wind, learning, priesthood',
     theme: 'Feathered Serpent',
   },
   {
     name: 'Tezcatlipoca',
+    pronunciation: 'Tez kaht lee poh kah',
+    audioSrc: '/pronunciations/tezcatlipoca.m4a',
+    depiction: aztecDepiction('tezcatlipoca', 'Tezcatlipoca'),
     role: 'Fate, night, power, sorcery',
     theme: 'Night / Fate / Power',
   },
-  { name: 'Tonatiuh', role: 'Sun', theme: 'Sun / War' },
-  { name: 'Coatlicue', role: 'Earth mother', theme: 'Earth / Underworld' },
+  {
+    name: 'Tonatiuh',
+    pronunciation: 'Toh nah tee uh',
+    audioSrc: '/pronunciations/tonatiuh.m4a',
+    depiction: aztecDepiction('tonatiuh', 'Tonatiuh'),
+    role: 'Sun',
+    theme: 'Sun / War',
+  },
+  {
+    name: 'Coatlicue',
+    pronunciation: 'Koh aht lee kway',
+    audioSrc: '/pronunciations/coatlicue.m4a',
+    depiction: aztecDepiction('coatlicue', 'Coatlicue'),
+    role: 'Earth mother',
+    theme: 'Earth / Underworld',
+  },
   {
     name: 'Coyolxauhqui',
+    pronunciation: 'Koh yol shau kee',
+    audioSrc: '/pronunciations/coyolxauhqui.m4a',
+    depiction: aztecDepiction('coyolxauhqui', 'Coyolxauhqui'),
     role: 'Moon-associated goddess',
     theme: 'Moon / Stars',
   },
   {
     name: 'Mictlantecuhtli',
+    pronunciation: 'Meek tlahn teh koot lee',
+    audioSrc: '/pronunciations/mictlantecuhtli.m4a',
+    depiction: aztecDepiction('mictlantecuhtli', 'Mictlantecuhtli'),
     role: 'Lord of the dead',
     theme: 'Earth / Underworld',
   },
   {
     name: 'Mictecacihuatl',
+    pronunciation: 'Meek teh kah see wahtl',
+    audioSrc: '/pronunciations/mictecacihuatl.m4a',
+    depiction: aztecDepiction('mictlancihuatl', 'Mictecacihuatl'),
     role: 'Lady of the dead',
     theme: 'Earth / Underworld',
   },
   {
     name: 'Xipe Totec',
+    pronunciation: 'Shee peh toh tek',
+    audioSrc: '/pronunciations/xipe-totec.m4a',
+    depiction: aztecDepiction('xipe_totec', 'Xipe Totec'),
     role: 'Renewal, spring, flaying, agriculture',
     theme: 'Sacrifice / Renewal',
   },
   {
     name: 'Chalchiuhtlicue',
+    pronunciation: 'Chahl chee oot lee kway',
+    audioSrc: '/pronunciations/chalchiuhtlicue.m4a',
+    depiction: aztecDepiction('chalchiuhtlicue', 'Chalchiuhtlicue'),
     role: 'Water goddess',
     theme: 'Rain / Storm',
   },
   {
     name: 'Chicomecoatl / Centeotl',
+    pronunciation: 'Chee koh meh koh ahtl. Sen teh oh tl',
+    audioSrc: '/pronunciations/chicomecoatl-centeotl.m4a',
+    depiction: aztecDepiction('chicomecoatl', 'Chicomecoatl'),
     role: 'Maize and food',
     theme: 'Maize / Fertility',
   },
   {
     name: 'Xochiquetzal / Xochipilli',
+    pronunciation: 'Shoh chee ket sahl. Shoh chee peel lee',
+    audioSrc: '/pronunciations/xochiquetzal-xochipilli.m4a',
+    depiction: aztecDepiction('xochiquetzal', 'Xochiquetzal'),
     role: 'Beauty, flowers, art, pleasure',
     theme: 'Flowers / Arts / Pleasure',
   },
   {
     name: 'Xiuhtecuhtli / Huehueteotl',
+    pronunciation: 'Shee oo teh koot lee. Way way teh oh tl',
+    audioSrc: '/pronunciations/xiuhtecuhtli-huehueteotl.m4a',
+    depiction: aztecDepiction('xiuhtecuhtli', 'Xiuhtecuhtli'),
     role: 'Fire and time',
     theme: 'Fire / Time',
   },
   {
     name: 'Xolotl',
+    pronunciation: 'Shoh lohtl',
+    audioSrc: '/pronunciations/xolotl.m4a',
+    depiction: aztecDepiction('xolotl', 'Xolotl'),
     role: 'Death, lightning, evening star, guide of souls',
     theme: 'Earth / Underworld',
+  },
+]
+
+// AI_CHANGE:
+// Tool: Codex
+// Model: GPT-5
+// Timestamp: 2026-06-03T14:08:16-04:00
+// Purpose: Adds a Maya deity checklist with pronunciation metadata, audio clip paths, and source-based depiction images.
+// Reason: The Religion view needs a Maya card matching the Aztec checklist with historically grounded visual references.
+export const mayaGods = [
+  {
+    name: 'Itzamna',
+    pronunciation: 'Eets ahm nah',
+    audioSrc: '/pronunciations/itzamna.m4a',
+    depiction: commonsDepiction(
+      'Itzamna on Turtle, Mayapan, Post Classic, 1250-1550 AD 1a.jpg',
+      'Itzamna on turtle sculpture from Mayapan',
+      'Wikimedia Commons / CC0',
+    ),
+    role: 'Creator and sky-associated deity, linked with rulership and knowledge',
+    theme: 'Creator / Sky Pair',
+  },
+  {
+    name: 'Chaac',
+    pronunciation: 'Chahk',
+    audioSrc: '/pronunciations/chaac.m4a',
+    depiction: commonsDepiction(
+      'ChacDresden.jpg',
+      'Chaac rain deity from the Dresden Codex',
+      'Dresden Codex / Commons',
+    ),
+    role: 'Rain, thunder, lightning, and agricultural fertility',
+    theme: 'Rain / Storm',
+  },
+  {
+    name: "Kukulkan / Q'uq'umatz",
+    pronunciation: 'Koo kool kahn. Koo koo mahts',
+    audioSrc: '/pronunciations/kukulkan-ququmatz.m4a',
+    depiction: commonsDepiction(
+      'Kukulkan.jpg',
+      'Kukulkan feathered serpent image',
+      'Wikimedia Commons',
+    ),
+    role: 'Feathered serpent associated with wind, rain, creation, and authority',
+    theme: 'Feathered Serpent',
+  },
+  {
+    name: 'Maya Maize God',
+    pronunciation: 'My ah maize god',
+    audioSrc: '/pronunciations/maya-maize-god.m4a',
+    depiction: commonsDepiction(
+      'Maya maize god.jpg',
+      'Classic Maya maize god depiction',
+      'Wikimedia Commons',
+    ),
+    role: 'Maize, rebirth, abundance, and elite ancestry',
+    theme: 'Maize / Fertility',
+  },
+  {
+    name: 'Ix Chel',
+    pronunciation: 'Eesh chel',
+    audioSrc: '/pronunciations/ix-chel.m4a',
+    depiction: commonsDepiction(
+      'Ixchel Dresden Codex.jpg',
+      'Ix Chel or Goddess O from the Dresden Codex',
+      'Dresden Codex / Commons',
+    ),
+    role: 'Moon, weaving, medicine, childbirth, and water associations',
+    theme: 'Moon / Stars',
+  },
+  {
+    name: 'Kinich Ahau',
+    pronunciation: 'Kee neech ah how',
+    audioSrc: '/pronunciations/kinich-ahau.m4a',
+    depiction: {
+      src: 'https://iiif-image.library.nd.edu/iiif/2/2022.016.008%2F2022_016_008-v0004/full/!1200,1200/0/default.jpg',
+      alt: 'Aged Kinich Ahau sculpture, 800 to 950 CE',
+      source: 'Raclin Murphy Museum / public domain',
+    },
+    role: 'Sun deity tied to kingship, fire, and solar power',
+    theme: 'Sun / War',
+  },
+  {
+    name: "K'awiil",
+    pronunciation: 'Kah weel',
+    audioSrc: '/pronunciations/kawiil.m4a',
+    depiction: commonsDepiction(
+      "Plate with K'awiil (Lightning God) and creation scene, Guatemala, northwest Peten region, Maya, 680-750 AD, earthenware and pigment - De Young Museum, San Francisco.jpg",
+      "K'awiil lightning god on a Maya plate",
+      'Wikimedia Commons / museum object',
+    ),
+    role: 'Lightning, royal power, dynastic legitimacy, and abundance',
+    theme: 'Fire / Time',
+  },
+  {
+    name: 'Ah Puch / Kisin',
+    pronunciation: 'Ah pooch. Kee seen',
+    audioSrc: '/pronunciations/ah-puch-kisin.m4a',
+    depiction: commonsDepiction(
+      'Ah Puch.svg',
+      'Ah Puch death deity depiction',
+      'Wikimedia Commons',
+    ),
+    role: 'Death, decay, and underworld forces',
+    theme: 'Earth / Underworld',
+  },
+  {
+    name: 'Hunahpu / Xbalanque',
+    pronunciation: 'Hoo nah poo. Eesh bah lahn kay',
+    audioSrc: '/pronunciations/hunahpu-xbalanque.m4a',
+    depiction: commonsDepiction(
+      'God L with the Hero Twins.jpg',
+      'God L with the Hero Twins from a Maya ceramic scene',
+      'Maya ceramic / public domain',
+    ),
+    role: 'Hero Twins who defeat underworld powers in Popol Vuh traditions',
+    theme: 'Sacrifice / Renewal',
+  },
+  {
+    name: 'Huracan',
+    pronunciation: 'Hoo rah kahn',
+    audioSrc: '/pronunciations/huracan.m4a',
+    depiction: commonsDepiction(
+      'ChacDresden.jpg',
+      'Dresden Codex storm deity image used as a Huracan visual reference',
+      'Dresden Codex storm deity reference',
+    ),
+    role: 'Heart of Sky, storm, lightning, and creation force',
+    theme: 'Creator / Sky Pair',
+  },
+  {
+    name: 'Bacabs',
+    pronunciation: 'Bah kahbs',
+    audioSrc: '/pronunciations/bacabs.m4a',
+    depiction: commonsDepiction(
+      'Bacabs.gif',
+      'The Bacabs as depicted in the Madrid Codex',
+      'Madrid Codex / Commons',
+    ),
+    role: 'Directional sky bearers linked to world structure',
+    theme: 'Creator / Sky Pair',
+  },
+  {
+    name: 'Xmucane / Xpiacoc',
+    pronunciation: 'Eesh moo kah nay. Eesh pee ah kok',
+    audioSrc: '/pronunciations/xmucane-xpiacoc.m4a',
+    depiction: commonsDepiction(
+      'God L with the Hero Twins.jpg',
+      'Maya creation myth ceramic scene used as Popol Vuh visual reference',
+      'Maya ceramic / public domain',
+    ),
+    role: 'Creator grandparents associated with divination and the making of people',
+    theme: 'Creator / Sky Pair',
+  },
+  {
+    name: 'God L',
+    pronunciation: 'God el',
+    audioSrc: '/pronunciations/god-l.m4a',
+    depiction: commonsDepiction(
+      'God L with the Hero Twins.jpg',
+      'God L seated in a Maya ceramic underworld court scene',
+      'Maya ceramic / public domain',
+    ),
+    role: 'Underworld, trade, wealth, tobacco, and lordly power',
+    theme: 'Earth / Underworld',
+  },
+  {
+    name: 'Ek Chuaj',
+    pronunciation: 'Ek choo ahh',
+    audioSrc: '/pronunciations/ek-chuaj.m4a',
+    depiction: commonsDepiction(
+      'God L with the Hero Twins.jpg',
+      'Maya ceramic scene used as a merchant and underworld deity visual reference',
+      'Maya ceramic / public domain reference',
+    ),
+    role: 'Merchants, cacao, trade, and travel',
+    theme: 'Flowers / Arts / Pleasure',
   },
 ]
 

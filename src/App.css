@@ -15,7 +15,7 @@ Reason: The starter Vite page needed to become a usable educational app with sta
 
 .view-tabs {
   position: fixed;
-  z-index: 900;
+  z-index: 1200;
   top: 16px;
   left: 50%;
   display: inline-flex;
@@ -27,9 +27,18 @@ Reason: The starter Vite page needed to become a usable educational app with sta
   box-shadow: 0 16px 34px rgba(10, 20, 15, 0.24);
   transform: translateX(-50%);
   backdrop-filter: blur(12px);
+  pointer-events: auto;
 }
 
+/* AI_CHANGE:
+Tool: Codex
+Model: GPT-5
+Timestamp: 2026-06-03T12:58:47-04:00
+Purpose: Keeps the fixed view switcher reliably clickable above map overlays.
+Reason: The map view uses Leaflet layers and controls, so the Map/Religion buttons need explicit interactive layering for Preview and users. */
 .view-tabs button {
+  position: relative;
+  z-index: 1;
   min-width: 88px;
   height: 34px;
   border: 0;
@@ -199,7 +208,6 @@ Reason: Users need pyramid markers to be distinct, color-coded, and visually pro
 .inspector {
   position: absolute;
   z-index: 450;
-  right: 24px;
   bottom: 24px;
   width: min(390px, calc(100% - 48px));
   max-height: min(55vh, 470px);
@@ -210,18 +218,58 @@ Reason: Users need pyramid markers to be distinct, color-coded, and visually pro
   background: rgba(16, 32, 25, 0.86);
   box-shadow: 0 22px 55px rgba(10, 20, 15, 0.34);
   backdrop-filter: blur(12px);
+  transition: left 0.28s ease, right 0.28s ease;
+}
+
+.inspector-left {
+  left: 24px;
+  right: auto;
+}
+
+.inspector-right {
+  right: 24px;
+  left: auto;
 }
 
 .inspector-heading {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
   color: #ffe0a3;
+}
+
+.inspector-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .inspector h2 {
   margin: 0;
   font-size: 17px;
+}
+
+.inspector-toggle {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(255, 248, 234, 0.22);
+  border-radius: 8px;
+  color: #fff8ea;
+  background: rgba(255, 248, 234, 0.08);
+  cursor: pointer;
+}
+
+.inspector-toggle:hover {
+  background: rgba(255, 248, 234, 0.14);
+}
+
+.inspector-toggle:focus-visible {
+  outline: 3px solid #f2c14e;
+  outline-offset: 2px;
 }
 
 .quiet {
@@ -677,10 +725,10 @@ Reason: The second app view needs to teach Mesoamerican religious relationships 
 /* AI_CHANGE:
 Tool: Codex
 Model: GPT-5
-Timestamp: 2026-06-02T21:15:38-04:00
-Purpose: Styles the explicit Aztec deity checklist in the Religion view.
-Reason: Users need a quick way to confirm each named Aztec god is represented in the thematic matrix. */
-.aztec-gods-panel {
+Timestamp: 2026-06-03T13:28:36-04:00
+Purpose: Styles reusable deity checklist panels in the Religion view.
+Reason: Users need matching Maya and Aztec/Mexica god cards that confirm named deities and expose pronunciation controls. */
+.deity-checklist-panel {
   max-width: 1440px;
   margin: 18px auto 0;
   padding: 16px;
@@ -689,40 +737,34 @@ Reason: Users need a quick way to confirm each named Aztec god is represented in
   background: rgba(16, 32, 25, 0.58);
 }
 
-.aztec-gods-panel h2 {
+.deity-checklist-panel h2 {
   margin: 0 0 14px;
   color: #ffe0a3;
   font-size: 18px;
 }
 
-.aztec-gods-grid {
+.deity-checklist-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 10px;
 }
 
-.aztec-gods-grid article {
-  min-height: 118px;
+.deity-checklist-grid article {
+  min-height: 252px;
   padding: 13px;
   border: 1px solid rgba(255, 248, 234, 0.14);
   border-radius: 8px;
   background: rgba(255, 248, 234, 0.06);
 }
 
-.aztec-gods-grid strong {
-  display: block;
-  color: #fff8ea;
-  font-size: 14px;
-}
-
-.aztec-gods-grid p {
-  margin: 7px 0 10px;
+.deity-checklist-grid p {
+  margin: 8px 0 10px;
   color: #d8cab2;
   font-size: 12px;
   line-height: 1.35;
 }
 
-.aztec-gods-grid span {
+.deity-checklist-grid span {
   display: inline-flex;
   padding: 4px 7px;
   border-radius: 999px;
@@ -730,6 +772,87 @@ Reason: Users need a quick way to confirm each named Aztec god is represented in
   background: rgba(242, 193, 78, 0.11);
   font-size: 11px;
   font-weight: 800;
+}
+
+/* AI_CHANGE:
+Tool: Codex
+Model: GPT-5
+Timestamp: 2026-06-03T13:28:36-04:00
+Purpose: Styles pronunciation playback buttons on deity checklist cards.
+Reason: Maya and Aztec/Mexica cards need an unobtrusive audio affordance that does not disrupt the checklist layout. */
+.deity-card-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.deity-card-heading strong {
+  display: block;
+  color: #fff8ea;
+  font-size: 14px;
+}
+
+.deity-card-heading button {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(255, 248, 234, 0.16);
+  border-radius: 8px;
+  color: #ffe0a3;
+  background: rgba(242, 193, 78, 0.08);
+  cursor: pointer;
+}
+
+.deity-card-heading button:hover,
+.deity-card-heading button.speaking {
+  color: #16251d;
+  background: #f2c14e;
+}
+
+.deity-card-heading button:focus-visible {
+  outline: 3px solid #f2c14e;
+  outline-offset: 2px;
+}
+
+/* AI_CHANGE:
+Tool: Codex
+Model: GPT-5
+Timestamp: 2026-06-03T14:08:16-04:00
+Purpose: Styles historically sourced deity depiction images in checklist cards.
+Reason: Users wanted actual public-domain or source-based deity depictions rather than generated symbolic artwork. */
+.deity-depiction {
+  position: relative;
+  height: 132px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(255, 248, 234, 0.08);
+}
+
+.deity-depiction img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  padding: 8px;
+  background: #f5ead3;
+}
+
+.deity-depiction figcaption {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: #fff8ea;
+  background: rgba(16, 32, 25, 0.78);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 @media (max-width: 1100px) {
@@ -774,6 +897,12 @@ Reason: Users need a quick way to confirm each named Aztec god is represented in
     width: auto;
     max-height: 225px;
     padding: 14px;
+  }
+
+  .inspector-left,
+  .inspector-right {
+    left: 16px;
+    right: 16px;
   }
 
   .year-control {

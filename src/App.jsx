@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import {
   CircleMarker,
@@ -9,13 +9,22 @@ import {
   TileLayer,
   Tooltip,
 } from 'react-leaflet'
-import { CalendarClock, Landmark, MapPinned, RotateCcw } from 'lucide-react'
+import {
+  CalendarClock,
+  Landmark,
+  MapPinned,
+  PanelLeft,
+  PanelRight,
+  RotateCcw,
+  Volume2,
+} from 'lucide-react'
 import 'leaflet/dist/leaflet.css'
 import './App.css'
 import { civilizations, pyramidSites, timelineEvents } from './data/civilizations'
 import {
   aztecGods,
   influenceArrows,
+  mayaGods,
   religionCultures,
   religionThemes,
 } from './data/religion'
@@ -102,6 +111,36 @@ function clampYear(year) {
   return Math.min(END_YEAR, Math.max(START_YEAR, year))
 }
 
+// AI_CHANGE:
+// Tool: Codex
+// Model: GPT-5
+// Timestamp: 2026-06-03T13:07:12-04:00
+// Purpose: Allows the app to open directly to the Religion view from a query parameter.
+// Reason: The pronunciation controls live below the Religion tab, and deep-linking makes the view easier to verify and share.
+function getInitialView() {
+  if (typeof window === 'undefined') return 'map'
+  return new URLSearchParams(window.location.search).get('view') === 'religion'
+    ? 'religion'
+    : 'map'
+}
+
+// AI_CHANGE:
+// Tool: Codex
+// Model: GPT-5
+// Timestamp: 2026-06-03T14:08:16-04:00
+// Purpose: Renders historically sourced deity depiction images in checklist cards.
+// Reason: Users asked for actual public-domain or source-based depictions instead of generated symbolic artwork.
+function renderDeityDepiction(god) {
+  if (!god.depiction) return null
+
+  return (
+    <figure className="deity-depiction">
+      <img src={god.depiction.src} alt={god.depiction.alt} loading="lazy" />
+      <figcaption>{god.depiction.source}</figcaption>
+    </figure>
+  )
+}
+
 function getIntensity(civilization, year) {
   if (year < civilization.start || year > civilization.end) return 0
   const [peakStart, peakEnd] = civilization.peak
@@ -119,8 +158,11 @@ function getIntensity(civilization, year) {
 
 function App() {
   const [year, setYear] = useState(START_YEAR)
-  const [view, setView] = useState('map')
+  const [view, setView] = useState(getInitialView)
   const [selectedTheme, setSelectedTheme] = useState('rain')
+  const [inspectorSide, setInspectorSide] = useState('left')
+  const [speakingGod, setSpeakingGod] = useState('')
+  const pronunciationAudioRef = useRef(null)
   const activeCivilizations = useMemo(
     () =>
       civilizations
@@ -149,6 +191,18 @@ function App() {
     setYear((current) => clampYear(current + amount))
   }
 
+  function switchView(nextView) {
+    setView(nextView)
+
+    const url = new URL(window.location.href)
+    if (nextView === 'religion') {
+      url.searchParams.set('view', 'religion')
+    } else {
+      url.searchParams.delete('view')
+    }
+    window.history.replaceState(null, '', url)
+  }
+
   // AI_CHANGE:
   // Tool: Codex
   // Model: GPT-5
@@ -171,18 +225,117 @@ function App() {
         <button
           type="button"
           className={view === 'map' ? 'active' : ''}
-          onClick={() => setView('map')}
+          aria-pressed={view === 'map'}
+          onClick={() => switchView('map')}
         >
           Map
         </button>
         <button
           type="button"
           className={view === 'religion' ? 'active' : ''}
-          onClick={() => setView('religion')}
+          aria-pressed={view === 'religion'}
+          onClick={() => switchView('religion')}
         >
           Religion
         </button>
       </nav>
+    )
+  }
+
+  // AI_CHANGE:
+  // Tool: Codex
+  // Model: GPT-5
+  // Timestamp: 2026-06-03T12:50:11-04:00
+  // Purpose: Plays Aztec deity name pronunciations from checklist cards using bundled audio clips.
+  // Reason: The Religion view needs reliable pronunciation playback in Preview, with browser speech as a fallback.
+  function playSpeechFallback(god) {
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      setSpeakingGod('')
+      return
+    }
+
+    window.speechSynthesis.cancel()
+    const utterance = new SpeechSynthesisUtterance(god.pronunciation)
+    utterance.lang = 'es-MX'
+    utterance.rate = 0.82
+    utterance.pitch = 0.95
+    utterance.onend = () => setSpeakingGod('')
+    utterance.onerror = () => setSpeakingGod('')
+    setSpeakingGod(god.name)
+    window.speechSynthesis.speak(utterance)
+  }
+
+  function speakGodName(god) {
+    if (pronunciationAudioRef.current) {
+      pronunciationAudioRef.current.pause()
+      pronunciationAudioRef.current.currentTime = 0
+      pronunciationAudioRef.current = null
+    }
+    window.speechSynthesis?.cancel()
+    setSpeakingGod(god.name)
+
+    if (god.audioSrc && typeof Audio !== 'undefined') {
+      const audio = new Audio(god.audioSrc)
+      pronunciationAudioRef.current = audio
+      audio.onended = () => {
+        if (pronunciationAudioRef.current === audio) {
+          pronunciationAudioRef.current = null
+          setSpeakingGod('')
+        }
+      }
+      audio.onerror = () => {
+        if (pronunciationAudioRef.current === audio) {
+          pronunciationAudioRef.current = null
+          playSpeechFallback(god)
+        }
+      }
+      audio.play().catch(() => {
+        if (pronunciationAudioRef.current === audio) {
+          pronunciationAudioRef.current = null
+          playSpeechFallback(god)
+        }
+      })
+      return
+    }
+
+    playSpeechFallback(god)
+  }
+
+  // AI_CHANGE:
+  // Tool: Codex
+  // Model: GPT-5
+  // Timestamp: 2026-06-03T13:28:36-04:00
+  // Purpose: Reuses the deity checklist card for both Aztec/Mexica and Maya god groups.
+  // Reason: The Religion view needs matching checklist cards with the same pronunciation controls and visual treatment.
+  function renderDeityChecklist({ ariaLabel, eyebrow, gods, title }) {
+    return (
+      <section className="deity-checklist-panel" aria-label={ariaLabel}>
+        <div>
+          <p className="eyebrow">{eyebrow}</p>
+          <h2>{title}</h2>
+        </div>
+        <div className="deity-checklist-grid">
+          {gods.map((god) => (
+            <article key={god.name}>
+              {renderDeityDepiction(god)}
+              <div className="deity-card-heading">
+                <strong>{god.name}</strong>
+                <button
+                  type="button"
+                  className={speakingGod === god.name ? 'speaking' : ''}
+                  onClick={() => speakGodName(god)}
+                  aria-label={`Play pronunciation for ${god.name}`}
+                  title={`Play pronunciation: ${god.pronunciation}`}
+                >
+                  <Volume2 size={15} />
+                </button>
+              </div>
+              <p>{god.role}</p>
+              <span>{god.theme}</span>
+            </article>
+          ))}
+        </div>
+      </section>
     )
   }
 
@@ -284,21 +437,19 @@ function App() {
           </div>
         </section>
 
-        <section className="aztec-gods-panel" aria-label="Aztec deity checklist">
-          <div>
-            <p className="eyebrow">Aztec / Mexica Checklist</p>
-            <h2>Named Gods Included</h2>
-          </div>
-          <div className="aztec-gods-grid">
-            {aztecGods.map((god) => (
-              <article key={god.name}>
-                <strong>{god.name}</strong>
-                <p>{god.role}</p>
-                <span>{god.theme}</span>
-              </article>
-            ))}
-          </div>
-        </section>
+        {renderDeityChecklist({
+          ariaLabel: 'Maya deity checklist',
+          eyebrow: 'Maya Checklist',
+          gods: mayaGods,
+          title: 'Named Gods Included',
+        })}
+
+        {renderDeityChecklist({
+          ariaLabel: 'Aztec deity checklist',
+          eyebrow: 'Aztec / Mexica Checklist',
+          gods: aztecGods,
+          title: 'Named Gods Included',
+        })}
       </main>
     )
   }
@@ -423,10 +574,38 @@ function App() {
           </button>
         </header>
 
-        <aside className="inspector" aria-label="Current historical layers">
+        <aside
+          className={`inspector inspector-${inspectorSide}`}
+          aria-label="Current historical layers"
+        >
           <div className="inspector-heading">
-            <MapPinned size={20} />
-            <h2>Active Regions</h2>
+            <div>
+              <MapPinned size={20} />
+              <h2>Active Regions</h2>
+            </div>
+            {/* AI_CHANGE:
+            Tool: Codex
+            Model: GPT-5
+            Timestamp: 2026-06-03T12:45:05-04:00
+            Purpose: Adds a side-toggle control to the Active Regions map card.
+            Reason: Users need to move the floating inspector between the left and right sides so it does not cover the map area they are studying. */}
+            <button
+              type="button"
+              className="inspector-toggle"
+              onClick={() =>
+                setInspectorSide((side) => (side === 'left' ? 'right' : 'left'))
+              }
+              aria-label={`Move Active Regions card to the ${
+                inspectorSide === 'left' ? 'right' : 'left'
+              } side`}
+              title={`Move to ${inspectorSide === 'left' ? 'right' : 'left'}`}
+            >
+              {inspectorSide === 'left' ? (
+                <PanelRight size={18} />
+              ) : (
+                <PanelLeft size={18} />
+              )}
+            </button>
           </div>
           {activeCivilizations.length === 0 ? (
             <p className="quiet">Move forward to see complex societies emerge.</p>
