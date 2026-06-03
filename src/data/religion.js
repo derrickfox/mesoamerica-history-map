@@ -76,6 +76,78 @@ export const influenceArrows = [
   },
 ]
 
+// AI_CHANGE:
+// Tool: Codex
+// Model: GPT-5
+// Timestamp: 2026-06-02T21:15:38-04:00
+// Purpose: Adds an explicit Aztec deity checklist for the Religion view.
+// Reason: The user asked to make sure these named Aztec gods are all represented, even when the matrix groups analogs by religious role.
+export const aztecGods = [
+  {
+    name: 'Huitzilopochtli',
+    role: 'Mexica patron god, sun and war',
+    theme: 'Sun / War',
+  },
+  { name: 'Tlaloc', role: 'Rain and agriculture', theme: 'Rain / Storm' },
+  {
+    name: 'Quetzalcoatl',
+    role: 'Feathered Serpent, wind, learning, priesthood',
+    theme: 'Feathered Serpent',
+  },
+  {
+    name: 'Tezcatlipoca',
+    role: 'Fate, night, power, sorcery',
+    theme: 'Night / Fate / Power',
+  },
+  { name: 'Tonatiuh', role: 'Sun', theme: 'Sun / War' },
+  { name: 'Coatlicue', role: 'Earth mother', theme: 'Earth / Underworld' },
+  {
+    name: 'Coyolxauhqui',
+    role: 'Moon-associated goddess',
+    theme: 'Moon / Stars',
+  },
+  {
+    name: 'Mictlantecuhtli',
+    role: 'Lord of the dead',
+    theme: 'Earth / Underworld',
+  },
+  {
+    name: 'Mictecacihuatl',
+    role: 'Lady of the dead',
+    theme: 'Earth / Underworld',
+  },
+  {
+    name: 'Xipe Totec',
+    role: 'Renewal, spring, flaying, agriculture',
+    theme: 'Sacrifice / Renewal',
+  },
+  {
+    name: 'Chalchiuhtlicue',
+    role: 'Water goddess',
+    theme: 'Rain / Storm',
+  },
+  {
+    name: 'Chicomecoatl / Centeotl',
+    role: 'Maize and food',
+    theme: 'Maize / Fertility',
+  },
+  {
+    name: 'Xochiquetzal / Xochipilli',
+    role: 'Beauty, flowers, art, pleasure',
+    theme: 'Flowers / Arts / Pleasure',
+  },
+  {
+    name: 'Xiuhtecuhtli / Huehueteotl',
+    role: 'Fire and time',
+    theme: 'Fire / Time',
+  },
+  {
+    name: 'Xolotl',
+    role: 'Death, lightning, evening star, guide of souls',
+    theme: 'Earth / Underworld',
+  },
+]
+
 export const religionThemes = [
   {
     id: 'rain',
@@ -113,8 +185,8 @@ export const religionThemes = [
         link: 'dashed',
       },
       mexica: {
-        title: 'Tlaloc',
-        description: 'Major Aztec rain deity, paired with Huitzilopochtli at the Templo Mayor.',
+        title: 'Tlaloc / Chalchiuhtlicue',
+        description: 'Tlaloc governed rain and agriculture; Chalchiuhtlicue was a major water goddess tied to rivers, lakes, and life-giving water.',
         link: 'solid',
       },
     },
@@ -155,8 +227,8 @@ export const religionThemes = [
         link: 'dashed',
       },
       mexica: {
-        title: 'Centeotl',
-        description: 'Aztec maize deity linked to sustenance, ripening crops, and seasonal rites.',
+        title: 'Chicomecoatl / Centeotl',
+        description: 'Aztec food and maize deities linked to sustenance, ripening crops, and seasonal rites.',
         link: 'solid',
       },
     },
@@ -239,8 +311,8 @@ export const religionThemes = [
         link: 'dashed',
       },
       mexica: {
-        title: 'Huitzilopochtli',
-        description: 'Mexica patron god of sun and war, central to imperial ritual ideology.',
+        title: 'Huitzilopochtli / Tonatiuh',
+        description: 'Huitzilopochtli was the Mexica patron god of sun and war; Tonatiuh personified the sun.',
         link: 'solid',
       },
     },
@@ -281,8 +353,8 @@ export const religionThemes = [
         link: 'dotted',
       },
       mexica: {
-        title: 'Mictlantecuhtli / Coatlicue',
-        description: 'Aztec death, earth, and generative destruction were expressed through powerful deities.',
+        title: 'Mictlantecuhtli / Mictecacihuatl / Coatlicue / Xolotl',
+        description: 'Death, earth, and generative destruction were expressed through the lord and lady of the dead, the earth mother Coatlicue, and Xolotl as guide of souls.',
         link: 'solid',
       },
     },
@@ -365,8 +437,176 @@ export const religionThemes = [
         link: 'dashed',
       },
       mexica: {
-        title: 'cosmic feeding',
-        description: 'Aztec sacrifice was framed as necessary to sustain the sun and cosmic order.',
+        title: 'Xipe Totec / cosmic feeding',
+        description: 'Xipe Totec embodied renewal, spring, flaying, and agriculture; Aztec sacrifice was also framed as sustaining the sun and cosmic order.',
+        link: 'solid',
+      },
+    },
+  },
+  {
+    id: 'night-fate',
+    name: 'Night / Fate / Power',
+    symbol: 'night',
+    guidance: 'Rulership, conflict, destiny, sorcery, obsidian mirrors',
+    cells: {
+      early: {
+        title: 'night powers',
+        description: 'Night, caves, jaguars, mirrors, and danger formed a deep symbolic field across Mesoamerica.',
+      },
+      olmec: {
+        title: 'jaguar-night beings',
+        description: 'Formative imagery often connected jaguar power with liminal or dangerous sacred forces.',
+        link: 'dotted',
+      },
+      teotihuacan: {
+        title: 'elite power symbols',
+        description: 'Mirrors, war imagery, and masked power figures show sacred authority without one fixed named deity.',
+        link: 'dashed',
+      },
+      maya: {
+        title: 'night jaguar and rulership',
+        description: 'Maya royal and underworld imagery often linked jaguars, night, and sovereign force.',
+        link: 'dashed',
+      },
+      oaxaca: {
+        title: 'oracle and dynastic fate',
+        description: 'Codices and tomb traditions present fate, lineage, and sacred authority as intertwined.',
+        link: 'dotted',
+      },
+      toltec: {
+        title: 'Tezcatlipoca traditions',
+        description: 'Postclassic central Mexican traditions strongly associated power and fate with Tezcatlipoca.',
+        link: 'solid',
+      },
+      mexica: {
+        title: 'Tezcatlipoca',
+        description: 'Aztec deity of fate, night, power, sorcery, conflict, and rulership.',
+        link: 'solid',
+      },
+    },
+  },
+  {
+    id: 'moon-stars',
+    name: 'Moon / Stars',
+    symbol: 'moon',
+    guidance: 'Moon conflict, celestial order, mythic siblings, night sky',
+    cells: {
+      early: {
+        title: 'celestial cycles',
+        description: 'Moon and star cycles helped structure calendars, seasonal timing, and ritual narrative.',
+      },
+      olmec: {
+        title: 'early celestial symbols',
+        description: 'Formative imagery suggests celestial ordering, though named moon deities are uncertain.',
+        link: 'dotted',
+      },
+      teotihuacan: {
+        title: 'cosmic city planning',
+        description: 'Teotihuacan encoded celestial and ritual order in urban form and monument placement.',
+        link: 'dashed',
+      },
+      maya: {
+        title: 'Moon Goddess',
+        description: 'Maya traditions include moon goddess figures tied to time, fertility, and elite mythology.',
+        link: 'dashed',
+      },
+      oaxaca: {
+        title: 'calendrical sky powers',
+        description: 'Oaxacan codices tied sky signs, dynastic identity, and sacred time.',
+        link: 'dotted',
+      },
+      toltec: {
+        title: 'celestial conflict themes',
+        description: 'Postclassic central Mexican myth cycles carried solar, lunar, and stellar conflict motifs.',
+        link: 'dashed',
+      },
+      mexica: {
+        title: 'Coyolxauhqui',
+        description: 'Moon-associated goddess defeated in the birth myth of Huitzilopochtli, represented in the famous Templo Mayor relief.',
+        link: 'solid',
+      },
+    },
+  },
+  {
+    id: 'fire-time',
+    name: 'Fire / Time',
+    symbol: 'fire',
+    guidance: 'Hearth, age, New Fire rites, calendar renewal',
+    cells: {
+      early: {
+        title: 'hearth and renewal',
+        description: 'Domestic hearths and ritual fire connected household life to cyclical renewal.',
+      },
+      olmec: {
+        title: 'offering fire',
+        description: 'Early ritual deposits imply fire, smoke, and offering practices, though names are uncertain.',
+        link: 'dotted',
+      },
+      teotihuacan: {
+        title: 'Old Fire God imagery',
+        description: 'Fire and old-god imagery at Teotihuacan influenced later central Mexican fire traditions.',
+        link: 'solid',
+      },
+      maya: {
+        title: 'fire drilling rites',
+        description: 'Maya inscriptions and images include fire-making, dedication, and period-ending rites.',
+        link: 'dashed',
+      },
+      oaxaca: {
+        title: 'hearth and calendar rites',
+        description: 'Oaxacan ritual systems connected offerings, calendars, and household or dynastic renewal.',
+        link: 'dotted',
+      },
+      toltec: {
+        title: 'old fire traditions',
+        description: 'Central Mexican fire and time rites continued through Postclassic ritual life.',
+        link: 'dashed',
+      },
+      mexica: {
+        title: 'Xiuhtecuhtli / Huehueteotl',
+        description: 'Aztec fire and time deity complex associated with the hearth, age, turquoise, and New Fire renewal.',
+        link: 'solid',
+      },
+    },
+  },
+  {
+    id: 'flowers-arts',
+    name: 'Flowers / Arts / Pleasure',
+    symbol: 'flower',
+    guidance: 'Beauty, music, flowers, sexuality, games, poetry, pleasure',
+    cells: {
+      early: {
+        title: 'flowering fertility',
+        description: 'Flowers and sensual abundance carried meanings of growth, attraction, and seasonal vitality.',
+      },
+      olmec: {
+        title: 'fertile abundance',
+        description: 'Formative fertility imagery supplied a deep background for later beauty and abundance themes.',
+        link: 'dotted',
+      },
+      teotihuacan: {
+        title: 'flowering paradise imagery',
+        description: 'Murals show flower, song, water, and abundance imagery in sacred landscapes.',
+        link: 'dashed',
+      },
+      maya: {
+        title: 'flower and courtly arts',
+        description: 'Maya courtly imagery connected flowers, music, dance, feasting, and elite pleasure.',
+        link: 'dashed',
+      },
+      oaxaca: {
+        title: 'codex beauty and ceremony',
+        description: 'Mixtec codices preserve ritual finery, flowers, music, and elite performance.',
+        link: 'dotted',
+      },
+      toltec: {
+        title: 'flower-song traditions',
+        description: 'Postclassic central Mexican elite culture valued flower-and-song as art, poetry, and sacred expression.',
+        link: 'dashed',
+      },
+      mexica: {
+        title: 'Xochiquetzal / Xochipilli',
+        description: 'Aztec deities of beauty, flowers, art, pleasure, music, sexuality, and games.',
         link: 'solid',
       },
     },

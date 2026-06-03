@@ -706,6 +706,64 @@ Reason: The second app view needs to teach Mesoamerican religious relationships 
   font-size: 12px;
 }
 
+/* AI_CHANGE:
+Tool: Codex
+Model: GPT-5
+Timestamp: 2026-06-02T21:15:38-04:00
+Purpose: Styles the explicit Aztec deity checklist in the Religion view.
+Reason: Users need a quick way to confirm each named Aztec god is represented in the thematic matrix. */
+.aztec-gods-panel {
+  max-width: 1440px;
+  margin: 18px auto 0;
+  padding: 16px;
+  border: 1px solid rgba(255, 248, 234, 0.14);
+  border-radius: 8px;
+  background: rgba(16, 32, 25, 0.58);
+}
+
+.aztec-gods-panel h2 {
+  margin: 0 0 14px;
+  color: #ffe0a3;
+  font-size: 18px;
+}
+
+.aztec-gods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.aztec-gods-grid article {
+  min-height: 118px;
+  padding: 13px;
+  border: 1px solid rgba(255, 248, 234, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 248, 234, 0.06);
+}
+
+.aztec-gods-grid strong {
+  display: block;
+  color: #fff8ea;
+  font-size: 14px;
+}
+
+.aztec-gods-grid p {
+  margin: 7px 0 10px;
+  color: #d8cab2;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.aztec-gods-grid span {
+  display: inline-flex;
+  padding: 4px 7px;
+  border-radius: 999px;
+  color: #ffe0a3;
+  background: rgba(242, 193, 78, 0.11);
+  font-size: 11px;
+  font-weight: 800;
+}
+
 @media (max-width: 1100px) {
   .religion-layout,
   .religion-hero {

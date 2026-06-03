@@ -14,6 +14,7 @@ import 'leaflet/dist/leaflet.css'
 import './App.css'
 import { civilizations, pyramidSites, timelineEvents } from './data/civilizations'
 import {
+  aztecGods,
   influenceArrows,
   religionCultures,
   religionThemes,
@@ -287,6 +288,22 @@ function App() {
                   {arrow.from} <span>→</span> {arrow.to}
                 </strong>
                 <p>{arrow.note}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="aztec-gods-panel" aria-label="Aztec deity checklist">
+          <div>
+            <p className="eyebrow">Aztec / Mexica Checklist</p>
+            <h2>Named Gods Included</h2>
+          </div>
+          <div className="aztec-gods-grid">
+            {aztecGods.map((god) => (
+              <article key={god.name}>
+                <strong>{god.name}</strong>
+                <p>{god.role}</p>
+                <span>{god.theme}</span>
               </article>
             ))}
           </div>
